@@ -27,5 +27,16 @@
     "name": "Full-Stack Platforms",
     "type": "Web",
     "text": "Custom web applications and cloud deployments."
+  },
+  {
+    "name": "Wealthstore app",
+    "type": "Mobile",
+    "text": " WHY CHOOSE WEALTH? Wealth brings you the best shopping experience with a wide selection of quality products, competitive prices, and reliable service. Whether you're looking for fashion, electronics, home goods, or daily essentials. ",
+    "store": "https://play.google.com/store/apps/details?id=com.wealthstore.shop",
+    "shots": [
+      "projects/Screenshot_20270101-214007.png",
+      "projects/Screenshot_20270101-214050.png",
+      "projects/Screenshot_20270101-214042.png"
+    ]
   }
 ]
