@@ -198,7 +198,7 @@ const segs=[...box.querySelectorAll('.seg')],d=box.querySelector('.detail');let 
 function pick(i){let diff=(i-prev+n)%n;if(diff>n/2)diff-=n;turn-=diff*360/n;prev=i;now=i;spin.style.transform=`rotate(${turn}deg)`;texts.forEach(t=>t.style.transform=`rotate(${-turn}deg)`);segs.forEach((s,j)=>s.classList.toggle('on',j===i));d.style.borderColor=col(i);d.innerHTML=`<h4>${items[i].title}</h4>${items[i].body}`;if(!calm)d.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],400)}
 segs.forEach((s,i)=>{const go=()=>{pick(i);run(6000)};s.onclick=go;s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
 pick(0);run(2000)}
-const short=['Web|frontend','Mobile|apps','Backend|& APIs','Database|design','AI|automation','Graphic|design','Video|editing,Social|media','Cloud|deployment'];
+const short=['Web|frontend','Mobile|apps','Backend|& APIs','Database|design','AI|automation','Graphic|design','Video|editing','Social|media','Cloud|deployment'];
 wheel($('stack'),Object.entries(stack).map(([k,v],i)=>({title:k,short:short[i],body:`<ul>${v.split(',').map(x=>`<li>${ICONS[x]?`<img src="${ICONS[x]}" alt="">`:`<i>${x==='CapCut'?'C':'✦'}</i>`}${x}</li>`).join('')}</ul>`})),'skill areas');
 (()=>{const box=$('steps'),names=['Plan','Design','Structure','Build','Launch'],c=['#2F7F93','#7A9430','#D9A400','#E0701B','#C0392B'];
 const pos=i=>({x:20+i*70,y:230-i*38});
