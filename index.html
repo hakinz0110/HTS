@@ -193,11 +193,11 @@ return `<g class="seg" tabindex="0" role="button" aria-label="${it.title}" style
 box.innerHTML=`<svg class="wheel" viewBox="0 0 400 400"><g class="spin">${parts}</g><path d="M188 2h24l-12 20z" fill="#F8FAFC"/><circle cx="200" cy="200" r="62" fill="#F8FAFC"/><text class="big" x="200" y="190">${n}</text><text class="unit" x="200" y="222">${unit}</text></svg><div class="timer"><i></i></div><div class="detail" aria-live="polite"></div>`;
 const spin=box.querySelector('.spin'),bar=box.querySelector('.timer i'),texts=[...box.querySelectorAll('.seg text')];let turn=0,prev=0;
 texts.forEach(t=>t.style.transformOrigin=`${t.getAttribute('x')}px ${t.getAttribute('y')}px`);
-const run=ms=>{clearTimeout(timer);if(calm)return;bar.getAnimations().forEach(a=>a.cancel());bar.animate([{width:'0%'},{width:'100%'}],{duration:ms,fill:'forwards'});timer=setTimeout(()=>{if(box.offsetParent){pick((now+1)%n);run(3000)}else run(1000)},ms)};
+const run=ms=>{clearTimeout(timer);if(calm)return;bar.getAnimations().forEach(a=>a.cancel());bar.animate([{width:'0%'},{width:'100%'}],{duration:ms,fill:'forwards'});timer=setTimeout(()=>{if(box.offsetParent){pick((now+1)%n);run(2000)}else run(1000)},ms)};
 const segs=[...box.querySelectorAll('.seg')],d=box.querySelector('.detail');let now=0,timer;
 function pick(i){let diff=(i-prev+n)%n;if(diff>n/2)diff-=n;turn-=diff*360/n;prev=i;now=i;spin.style.transform=`rotate(${turn}deg)`;texts.forEach(t=>t.style.transform=`rotate(${-turn}deg)`);segs.forEach((s,j)=>s.classList.toggle('on',j===i));d.style.borderColor=col(i);d.innerHTML=`<h4>${items[i].title}</h4>${items[i].body}`;if(!calm)d.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],400)}
 segs.forEach((s,i)=>{const go=()=>{pick(i);run(6000)};s.onclick=go;s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
-pick(0);run(3000)}
+pick(0);run(2000)}
 const short=['Web|frontend','Mobile|apps','Backend|& APIs','Database|design','AI|automation','Graphic|design','Video|editing','Cloud|deployment'];
 wheel($('stack'),Object.entries(stack).map(([k,v],i)=>({title:k,short:short[i],body:`<ul>${v.split(',').map(x=>`<li>${ICONS[x]?`<img src="${ICONS[x]}" alt="">`:`<i>${x==='CapCut'?'C':'✦'}</i>`}${x}</li>`).join('')}</ul>`})),'skill areas');
 (()=>{const box=$('steps'),names=['Plan','Design','Structure','Build','Launch'],c=['#2F7F93','#7A9430','#D9A400','#E0701B','#C0392B'];
@@ -207,8 +207,8 @@ const els=[...box.querySelectorAll('.step')],d=box.querySelector('.detail'),w=bo
 function go(i){now=i;const{x,y}=pos(i);els.forEach((e,j)=>e.classList.toggle('on',j<=i));w.style.transform=`translate(${x+40}px,${y-7}px)`;
 const[t,txt]=steps[i].split(': ');d.style.borderColor=c[i];d.innerHTML=`<h4>${'ABCDE'[i]}. ${t}</h4><p>${txt[0].toUpperCase()+txt.slice(1)}</p>`;
 if(!calm){man.animate([{transform:'translateY(0)'},{transform:'translateY(-28px) rotate(8deg)'},{transform:'translateY(0)'}],450);d.animate([{opacity:0,transform:'translateX(30px)'},{opacity:1,transform:'none'}],300)}}
-const run=ms=>{clearTimeout(timer);if(!calm)timer=setTimeout(()=>{if(box.offsetParent){go((now+1)%5);run(3000)}else run(1000)},ms)};
-els.forEach((e,i)=>{const pick=()=>{go(i);run(6000)};e.onclick=pick;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();pick()}}});go(0);run(3000)})()})();
+const run=ms=>{clearTimeout(timer);if(!calm)timer=setTimeout(()=>{if(box.offsetParent){go((now+1)%5);run(2000)}else run(1000)},ms)};
+els.forEach((e,i)=>{const pick=()=>{go(i);run(6000)};e.onclick=pick;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();pick()}}});go(0);run(2000)})()})();
 </script><script>
 (()=>{const icons=['<circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0z"/>','<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.100 1.2-6.200L3 9.6l6.3-.8z"/>','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18"/>','<path d="M4 5h16v11H9l-5 4z"/>'];
 const nav=document.querySelector('nav');nav.querySelectorAll('a').forEach((a,i)=>a.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg>`));nav.insertAdjacentHTML('afterbegin','<span class="blob" aria-hidden="true"></span>')})();
