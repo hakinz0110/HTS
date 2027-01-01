@@ -3,40 +3,29 @@
     "name": "Prep Scholar",
     "type": "Mobile",
     "text": "Examination preparation application.",
-    "web": "",
-    "store": "",
-    "shots": []
+    "shots": [
+      "projects/Screenshot_20270101-095749_1.png",
+      "projects/Screenshot_20270101-100153_1.png"
+    ]
   },
   {
     "name": "HT Shelve",
     "type": "Mobile",
-    "text": "Digital file and folder organisation application.",
-    "web": "",
-    "store": "",
-    "shots": []
+    "text": "Digital file and folder organisation application."
   },
   {
     "name": "OCCUPY",
     "type": "Web",
-    "text": "Property and rent management platform.",
-    "web": "",
-    "store": "",
-    "shots": []
+    "text": "Property and rent management platform."
   },
   {
     "name": "HT AI Automation",
     "type": "AI",
-    "text": "AI-powered business automation workflows.",
-    "web": "",
-    "store": "",
-    "shots": []
+    "text": "AI-powered business automation workflows."
   },
   {
     "name": "Full-Stack Platforms",
     "type": "Web",
-    "text": "Custom web applications and cloud deployments.",
-    "web": "",
-    "store": "",
-    "shots": []
+    "text": "Custom web applications and cloud deployments."
   }
 ]
