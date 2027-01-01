@@ -1,0 +1,17 @@
+media:
+  input: projects
+  output: projects
+content:
+  - name: projects
+    label: Projects
+    type: file
+    path: projects.json
+    format: json
+    list: true
+    fields:
+      - { name: name, label: Project name, type: string, required: true }
+      - { name: type, label: Category, type: select, required: true, options: { values: [Web, Mobile, AI] } }
+      - { name: text, label: Short description, type: string }
+      - { name: web, label: Website link, type: string }
+      - { name: store, label: App store link, type: string }
+      - { name: shots, label: Screenshots, type: image, list: true }
