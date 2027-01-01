@@ -20,9 +20,14 @@
     ]
   },
   {
-    "name": "Full-Stack Platforms",
+    "name": "Business website ",
     "type": "Web",
-    "text": "Custom web applications and cloud deployments."
+    "text": "Custom web applications and cloud deployments.",
+    "web": "https://hakinz0110-waveride.vercel.app/",
+    "shots": [
+      "projects/Screenshot_20270101-221203_1.png",
+      "projects/Screenshot_20270101-221106_1.png"
+    ]
   },
   {
     "name": "HT Shelve",
